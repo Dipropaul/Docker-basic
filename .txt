@@ -1,0 +1,34 @@
+C:\Users\dipro>docker
+C:\Users\dipro>docker network ls
+C:\Users\dipro>docker network create mongo-network
+C:\Users\dipro>docker network ls
+
+C:\Users\dipro>docker run -d ^
+More?   -p 27017:27017 ^
+More?   --name mongo ^
+More?   --network mongo-network ^
+More?   -e MONGO_INITDB_ROOT_USERNAME=admin ^
+More?   -e MONGO_INITDB_ROOT_PASSWORD=qwert ^
+More?   mongo
+
+
+docker run -d ^
+  -p 8081:8081 ^
+  --name mongo-express ^
+  --network mongo-network ^
+  -e ME_CONFIG_MONGODB_ADMINUSERNAME=admin ^
+  -e ME_CONFIG_MONGODB_ADMINPASSWORD=qwert ^
+  -e ME_CONFIG_MONGODB_URL=mongodb://admin:qwert@mongo:27017/ ^
+  mongo-express
+C:\Users\dipro>docker ps
+CONTAINER ID   IMAGE                            COMMAND                  CREATED              STATUS              PORTS                                             NAMES
+eccddfc0c338   mongo-express                    "/sbin/tini -- /dock…"   About a minute ago   Up About a minute   0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp       mongo-express
+5e81d889d6d9   mongo                            "docker-entrypoint.s…"   14 minutes ago       Up 14 minutes       0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp   mongo
+8f98f8c9ff7b   docker.n8n.io/n8nio/n8n:latest   "tini -- /docker-ent…"   2 days ago           Up 5 hours          0.0.0.0:5678->5678/tcp, [::]:5678->5678/tcp       n8n-n8n-1
+
+
+
+PS C:\Users\dipro\test_docker\docker-testapp> docker compose -f mongodb.yaml up -d
+
+
+docker build -t docker-testapp:1.0 
